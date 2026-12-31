@@ -15,8 +15,8 @@
     :root {
       --card-font: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
       --theme-color: #ff69b4;
-      --theme-deep: #d9388a;
-      --theme-soft: #ffe6f2;
+      --theme-deep: #c92a7c;
+      --theme-soft: rgba(255, 105, 180, 0.16);
       --bg-color: #fff5fa;
       --frame-bg: #ffffff;
       --ink: #2a1d26;
@@ -48,14 +48,14 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.94);
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--ui-border);
     }
@@ -70,20 +70,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: linear-gradient(135deg, #ff7eb6, #ff4da6);
       color: #fff;
       font-weight: 900;
-      font-size: 16px;
-      box-shadow: 0 3px 10px rgba(255, 77, 166, 0.3);
+      font-size: 15px;
     }
 
     .brand-title {
       font-weight: 900;
       font-size: 15px;
-      letter-spacing: 0.02em;
     }
 
     .mode-switch {
@@ -103,7 +101,6 @@
       padding: 7px 16px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .mode-btn.is-active {
@@ -125,14 +122,12 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #ff69b4, #e5398d);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(229, 57, 141, 0.28);
     }
 
     .btn-ghost {
@@ -140,82 +135,43 @@
       color: var(--ui-text);
     }
 
-    .btn-primary:hover, .btn-ghost:hover {
-      transform: translateY(-1px);
-    }
-
     .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
-      transform: none;
     }
 
-    /* Layout modes */
+    /* Workspace */
     .workspace {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 18px 14px 48px;
     }
 
-    .edit-layout {
+    .layout {
       display: grid;
-      grid-template-columns: minmax(320px, 460px) minmax(300px, 1fr);
+      grid-template-columns: minmax(320px, 440px) minmax(300px, 1fr);
       gap: 24px;
       align-items: start;
     }
 
-    body.mode-preview .editor-col {
-      display: none;
-    }
-
-    body.mode-preview .edit-layout {
-      grid-template-columns: 1fr;
-      justify-items: center;
-    }
-
-    .preview-col {
-      position: sticky;
-      top: 76px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    body.mode-preview .preview-col {
-      position: static;
-      width: 100%;
-    }
-
-    .preview-hint {
-      font-size: 12px;
-      color: var(--ui-muted);
-      text-align: center;
-    }
-
-    /* Editor panels */
     .editor-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .panel {
       background: var(--ui-panel);
       border: 1px solid var(--ui-border);
       border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 4px 18px rgba(120, 48, 86, 0.05);
+      padding: 15px;
     }
 
     .panel-title {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 14px;
       font-weight: 900;
       color: #b8226c;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .field-grid {
@@ -255,6 +211,11 @@
       outline: none;
     }
 
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #b89aa9;
+    }
+
     .field input:focus,
     .field textarea:focus,
     .field select:focus {
@@ -264,11 +225,10 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 66px;
+      min-height: 62px;
       line-height: 1.5;
     }
 
-    /* Palette */
     .palette-row {
       display: flex;
       flex-wrap: wrap;
@@ -319,11 +279,10 @@
       padding: 0;
     }
 
-    /* Image crop box */
     .photo-box {
       border: 1px dashed #e3bfd2;
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px;
       background: #fff9fc;
       margin-bottom: 10px;
     }
@@ -334,11 +293,12 @@
 
     .photo-box-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
       font-weight: 800;
     }
 
@@ -346,7 +306,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .crop-sliders label {
@@ -364,14 +324,41 @@
       cursor: pointer;
     }
 
-    /* Card scaling wrapper */
+    /* Preview column */
+    .preview-col {
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* Preview-only mode: hide editor cleanly, center large preview */
+    body.mode-preview .editor-col {
+      display: none;
+    }
+
+    body.mode-preview .layout {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    body.mode-preview .preview-col {
+      position: static;
+    }
+
     .card-stage {
       width: 100%;
       max-width: 590px;
       display: flex;
       justify-content: center;
       overflow: hidden;
-      padding: 4px 0;
+    }
+
+    body.mode-preview .card-stage {
+      max-width: 760px;
     }
 
     .card-scale-wrap {
@@ -381,7 +368,13 @@
       flex-shrink: 0;
     }
 
-    /* 590x860 Trading Card */
+    .preview-hint {
+      font-size: 12px;
+      color: var(--ui-muted);
+      text-align: center;
+    }
+
+    /* 590x860 Card */
     .card {
       position: relative;
       width: 590px;
@@ -408,7 +401,7 @@
       overflow: hidden;
     }
 
-    /* 10 Background Patterns */
+    /* 10 Patterns */
     .pattern-layer {
       position: absolute;
       inset: 0;
@@ -483,7 +476,6 @@
       display: none;
     }
 
-    /* Top-left Catchphrase */
     .catch-box {
       position: absolute;
       top: 18px;
@@ -511,7 +503,6 @@
       word-break: break-word;
     }
 
-    /* Top-right Group Name (single-line auto-fit) */
     .group-badge {
       position: absolute;
       top: 20px;
@@ -539,7 +530,6 @@
       line-height: 1;
     }
 
-    /* Side-by-side 2 photos */
     .photo-sub {
       position: absolute;
       top: 132px;
@@ -550,7 +540,7 @@
       border-radius: 18px;
       border: 4px solid #fff;
       box-shadow: 0 10px 22px rgba(42, 29, 38, 0.18);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       overflow: hidden;
       transform: rotate(-2.5deg);
     }
@@ -565,7 +555,7 @@
       border-radius: 24px;
       border: 5px solid #fff;
       box-shadow: 0 16px 32px rgba(42, 29, 38, 0.25);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       overflow: hidden;
     }
 
@@ -581,17 +571,14 @@
       width: 100%;
       height: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       color: var(--theme-deep);
       font-weight: 800;
       font-size: 13px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), var(--theme-soft));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), var(--theme-soft));
     }
 
-    /* Personal Data (under sub-photo) */
     .data-box {
       position: absolute;
       top: 358px;
@@ -601,7 +588,6 @@
       padding: 9px 11px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(4px);
       border: 2px solid var(--theme-color);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
@@ -640,7 +626,6 @@
       word-break: break-word;
     }
 
-    /* Member Description plate (slightly overlapping photos) */
     .desc-box {
       position: absolute;
       left: 18px;
@@ -650,8 +635,7 @@
       z-index: 24;
       padding: 10px 14px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(5px);
+      background: rgba(255, 255, 255, 0.86);
       border: 2.5px solid var(--theme-color);
       box-shadow: 0 10px 24px rgba(32, 14, 24, 0.18);
     }
@@ -678,7 +662,6 @@
       word-break: break-word;
     }
 
-    /* Appeal Point label + 0-999 badge */
     .appeal-wrap {
       position: absolute;
       right: 18px;
@@ -699,7 +682,6 @@
       color: var(--theme-deep);
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: 0.04em;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
       white-space: nowrap;
     }
@@ -716,10 +698,8 @@
       font-weight: 900;
       line-height: 1;
       text-align: center;
-      letter-spacing: 0.02em;
     }
 
-    /* Bottom Wide Name + Romaji Bar */
     .name-bar {
       position: absolute;
       left: 16px;
@@ -762,7 +742,6 @@
       max-width: 100%;
     }
 
-    /* Footer SNS & Credit strip */
     .card-footer {
       position: absolute;
       left: 18px;
@@ -776,7 +755,7 @@
       font-size: 10.5px;
       font-weight: 800;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       padding: 2px 10px;
       border-radius: 999px;
     }
@@ -788,7 +767,7 @@
     }
 
     @media (max-width: 920px) {
-      .edit-layout {
+      .layout {
         grid-template-columns: 1fr;
       }
       .preview-col {
@@ -816,38 +795,37 @@
   </header>
 
   <main class="workspace">
-    <div class="edit-layout">
-      <!-- Editor Column -->
+    <div class="layout">
       <section class="editor-col" aria-label="カード編集パネル">
         <div class="panel">
           <h2 class="panel-title">1. 基本情報・キャッチコピー</h2>
           <div class="field-grid">
             <div class="field">
               <label for="inputName">名前</label>
-              <input id="inputName" type="text" maxlength="20" value="アイドル名" />
+              <input id="inputName" type="text" maxlength="20" placeholder="例：山田 花子" />
             </div>
             <div class="field">
               <label for="inputRomaji">ローマ字表記</label>
-              <input id="inputRomaji" type="text" maxlength="32" value="ローマ字表記" />
+              <input id="inputRomaji" type="text" maxlength="32" placeholder="例：HANAKO YAMADA" />
             </div>
           </div>
           <div class="field-grid">
             <div class="field">
               <label for="inputGroup">グループ名（1行自動調整）</label>
-              <input id="inputGroup" type="text" maxlength="40" value="グループ名" />
+              <input id="inputGroup" type="text" maxlength="40" placeholder="例：〇〇グループ" />
             </div>
             <div class="field">
               <label for="inputAppeal">アピールポイント数値（最大999）</label>
-              <input id="inputAppeal" type="number" min="0" max="999" value="880" />
+              <input id="inputAppeal" type="number" min="0" max="999" placeholder="例：850" />
             </div>
           </div>
           <div class="field">
-            <label for="inputCatch">キャッチコピー（左上スペース）</label>
-            <textarea id="inputCatch" maxlength="80">キャッチコピー</textarea>
+            <label for="inputCatch">キャッチコピー</label>
+            <textarea id="inputCatch" maxlength="80" placeholder="例：笑顔と歌声でみんなを元気にする推しメン！"></textarea>
           </div>
           <div class="field">
-            <label for="inputDesc">メンバーの説明欄（少し画像に重なるプレート）</label>
-            <textarea id="inputDesc" maxlength="160">メンバーの紹介！</textarea>
+            <label for="inputDesc">メンバーの説明欄</label>
+            <textarea id="inputDesc" maxlength="160" placeholder="例：ライブのMCやダンスのキレが最高。初めての人もすぐ好きになります。"></textarea>
           </div>
         </div>
 
@@ -855,27 +833,26 @@
           <h2 class="panel-title">2. パーソナルデータ（サブ画像の下）</h2>
           <div class="field-grid">
             <div class="field">
-              <label for="inputBirth">生年月日</label>
-              <input id="inputBirth" type="text" maxlength="24" value="3/15" />
+              <label for="inputBirth">誕生日</label>
+              <input id="inputBirth" type="text" maxlength="24" placeholder="例：4月1日" />
             </div>
             <div class="field">
               <label for="inputBlood">血液型</label>
-              <input id="inputBlood" type="text" maxlength="12" value="O型" />
+              <input id="inputBlood" type="text" maxlength="12" placeholder="例：A型" />
             </div>
             <div class="field">
               <label for="inputOrigin">出身地</label>
-              <input id="inputOrigin" type="text" maxlength="20" value="東京" />
+              <input id="inputOrigin" type="text" maxlength="20" placeholder="例：東京都" />
             </div>
             <div class="field">
               <label for="inputHeight">身長・メモ</label>
-              <input id="inputHeight" type="text" maxlength="20" value="156cm" />
+              <input id="inputHeight" type="text" maxlength="20" placeholder="例：160cm" />
             </div>
           </div>
         </div>
 
         <div class="panel">
           <h2 class="panel-title">3. 画像2枚（横並び＋個別トリミング）</h2>
-
           <div class="photo-box">
             <div class="photo-box-head">
               <span>左：サブ画像（小さめ）</span>
@@ -939,19 +916,24 @@
         </div>
 
         <div class="panel">
-          <h2 class="panel-title">5. SNS・製作者クレジット</h2>
+          <h2 class="panel-title">5. 推しのSNS・作成者情報</h2>
           <div class="field">
-            <label for="inputSns">SNS統合欄</label>
-            <input id="inputSns" type="text" maxlength="80" value="X: @oshi_official / IG: @oshi_gram" />
+            <label for="inputOshiSns">推しのSNS</label>
+            <input id="inputOshiSns" type="text" maxlength="60" placeholder="例：X @oshi_account / IG @oshi_insta" />
           </div>
-          <div class="field">
-            <label for="inputCredit">製作者クレジット（作成者名＋SNS ID）</label>
-            <input id="inputCredit" type="text" maxlength="60" value="Created by 推し活民 (@fan_id)" />
+          <div class="field-grid">
+            <div class="field">
+              <label for="inputCreatorName">作成者名</label>
+              <input id="inputCreatorName" type="text" maxlength="30" placeholder="例：みかん" />
+            </div>
+            <div class="field">
+              <label for="inputCreatorSns">作成者のSNS</label>
+              <input id="inputCreatorSns" type="text" maxlength="30" placeholder="例：@mikan_fan" />
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Preview Column -->
       <section class="preview-col" aria-label="カードプレビュー">
         <div class="card-stage" id="cardStage">
           <div class="card-scale-wrap" id="cardScaleWrap">
@@ -959,97 +941,89 @@
               <div class="card-inner">
                 <div class="pattern-layer pat-check" id="patternLayer"></div>
 
-                <!-- Catchphrase -->
                 <div class="catch-box">
                   <p class="catch-text" id="cardCatch"></p>
                 </div>
 
-                <!-- Group Name -->
                 <div class="group-badge">
                   <span class="group-name" id="cardGroup"></span>
                 </div>
 
-                <!-- Left Sub Photo -->
                 <div class="photo-sub">
                   <img id="imgSub" class="photo-img" alt="サブ画像" style="display:none;" />
                   <div id="phSub" class="photo-placeholder">SUB PHOTO</div>
                 </div>
 
-                <!-- Right Main Photo -->
                 <div class="photo-main">
                   <img id="imgMain" class="photo-img" alt="メイン画像" style="display:none;" />
                   <div id="phMain" class="photo-placeholder">MAIN PHOTO</div>
                 </div>
 
-                <!-- Personal Data -->
                 <div class="data-box" id="dataBox">
                   <div class="data-title">PERSONAL DATA</div>
                   <div class="data-list" id="dataList"></div>
                 </div>
 
-                <!-- Description -->
                 <div class="desc-box" id="descBox">
                   <div class="desc-tag">PROFILE</div>
                   <p class="desc-text" id="cardDesc"></p>
                 </div>
 
-                <!-- Appeal Point -->
                 <div class="appeal-wrap">
                   <div class="appeal-label">アピールポイント</div>
-                  <div class="appeal-badge" id="cardAppeal">880</div>
+                  <div class="appeal-badge" id="cardAppeal">0</div>
                 </div>
 
-                <!-- Name + Romaji -->
                 <div class="name-bar">
                   <div class="name-main" id="cardName"></div>
                   <div class="name-romaji" id="cardRomaji"></div>
                 </div>
 
-                <!-- Footer -->
                 <div class="card-footer">
-                  <span id="cardSns"></span>
-                  <span id="cardCredit"></span>
+                  <span id="cardOshiSns"></span>
+                  <span id="cardCreator"></span>
                 </div>
               </div>
             </article>
           </div>
         </div>
-        <div class="preview-hint">590×860 縦型カード仕様（PNG保存時は実寸で書き出されます）</div>
+        <div class="preview-hint">590×860 縦型カード（空欄の項目は自動で非表示になります）</div>
       </section>
     </div>
   </main>
 
   <script>
     const PALETTES = [
-      { theme: '#ff69b4', deep: '#d9388a', soft: '#ffe6f2', bg: '#fff5fa' },
-      { theme: '#ff7b9c', deep: '#d6456c', soft: '#ffe8ee', bg: '#fff6f8' },
-      { theme: '#9d7bff', deep: '#6a44e0', soft: '#efeaff', bg: '#f8f6ff' },
-      { theme: '#4ecdc4', deep: '#1e968e', soft: '#e4faf8', bg: '#f3fcfb' },
-      { theme: '#5aa9ff', deep: '#2473d6', soft: '#e7f2ff', bg: '#f4f9ff' },
-      { theme: '#ffb347', deep: '#d47c0a', soft: '#fff3e0', bg: '#fffaf2' },
-      { theme: '#ff6b6b', deep: '#cf3636', soft: '#ffe8e8', bg: '#fff6f6' },
-      { theme: '#d67bff', deep: '#9b3fd1', soft: '#f7eaff', bg: '#fcf6ff' }
+      { theme: '#ff69b4', bg: '#fff5fa' },
+      { theme: '#ff7b9c', bg: '#fff6f8' },
+      { theme: '#9d7bff', bg: '#f8f6ff' },
+      { theme: '#4ecdc4', bg: '#f3fcfb' },
+      { theme: '#5aa9ff', bg: '#f4f9ff' },
+      { theme: '#ffb347', bg: '#fffaf2' },
+      { theme: '#ff6b6b', bg: '#fff6f6' },
+      { theme: '#d67bff', bg: '#fcf6ff' }
     ];
 
     const $ = (id) => document.getElementById(id);
 
     const state = {
-      name: 
-      romaji: 
-      group: 
-      appeal: 880,
-      catchphrase: 'いつでも全力スマイル！きらめき届けるトップアイドル',
-      desc: '真っ直ぐな歌声と元気いっぱいのステージが魅力。見ているだけでハッピーになれる推しメン！',
-      birth: '3/15',
-      blood: 'O型',
-      origin: '東京',
-      height: '156cm',
+      name: '',
+      romaji: '',
+      group: '',
+      appeal: '',
+      catchphrase: '',
+      desc: '',
+      birth: '',
+      blood: '',
+      origin: '',
+      height: '',
+      oshiSns: '',
+      creatorName: '',
+      creatorSns: '',
       font: "'Zen Maru Gothic', sans-serif",
       pattern: 'pat-check',
       themeColor: '#ff69b4',
       bgColor: '#fff5fa',
-      sns: 'X: @oshi_official / IG: @oshi_gram',
-      credit: 'Created by 推し活民 (@fan_id)',
       subSrc: '',
       subScale: 1,
       subX: 0,
@@ -1061,7 +1035,7 @@
     };
 
     function hexToRgb(hex) {
-      const clean = hex.replace('#', '');
+      const clean = (hex || '').replace('#', '');
       if (clean.length !== 6) return { r: 255, g: 105, b: 180 };
       return {
         r: parseInt(clean.slice(0, 2), 16),
@@ -1070,11 +1044,12 @@
       };
     }
 
-    function deriveColors(themeHex, bgHex) {
-      const { r, g, b } = hexToRgb(themeHex);
-      const deep = `rgb(${Math.max(0, Math.round(r * 0.72))}, ${Math.max(0, Math.round(g * 0.55))}, ${Math.max(0, Math.round(b * 0.72))})`;
-      const soft = `rgba(${r}, ${g}, ${b}, 0.16)`;
-      return { deep, soft, bg: bgHex };
+    function escapeHtml(str) {
+      return str
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
     }
 
     function fitGroupName() {
@@ -1103,27 +1078,43 @@
       }
     }
 
+    function updateCardScale() {
+      const stage = $('cardStage');
+      const wrap = $('cardScaleWrap');
+      if (!stage || !wrap) return;
+      const isPreview = document.body.classList.contains('mode-preview');
+      const maxWidth = isPreview ? Math.min(window.innerWidth - 32, 740) : (stage.clientWidth || 590);
+      const scale = Math.min(1.22, Math.max(0.45, maxWidth / 590));
+      wrap.style.transform = `scale(${scale})`;
+      wrap.style.marginBottom = `${860 * (scale - 1)}px`;
+    }
+
     function render() {
-      const derived = deriveColors(state.themeColor, state.bgColor);
+      const { r, g, b } = hexToRgb(state.themeColor);
+      const deep = `rgb(${Math.max(0, Math.round(r * 0.72))}, ${Math.max(0, Math.round(g * 0.55))}, ${Math.max(0, Math.round(b * 0.72))})`;
       const root = document.documentElement.style;
       root.setProperty('--card-font', state.font);
       root.setProperty('--theme-color', state.themeColor);
-      root.setProperty('--theme-deep', derived.deep);
-      root.setProperty('--theme-soft', derived.soft);
-      root.setProperty('--bg-color', derived.bg);
+      root.setProperty('--theme-deep', deep);
+      root.setProperty('--theme-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
+      root.setProperty('--bg-color', state.bgColor);
 
       $('patternLayer').className = `pattern-layer ${state.pattern}`;
 
-      $('cardCatch').textContent = state.catchphrase.trim() || 'キャッチコピーを入力';
-      $('cardGroup').textContent = state.group.trim() || 'GROUP';
+      $('cardCatch').textContent = state.catchphrase.trim();
+      $('cardGroup').textContent = state.group.trim();
 
-      const clampedAppeal = Math.max(0, Math.min(999, Number.isFinite(state.appeal) ? Math.floor(state.appeal) : 0));
-      state.appeal = clampedAppeal;
-      $('inputAppeal').value = clampedAppeal;
-      $('cardAppeal').textContent = String(clampedAppeal);
+      if (state.appeal === '') {
+        $('cardAppeal').textContent = '0';
+      } else {
+        const clamped = Math.max(0, Math.min(999, Math.floor(Number(state.appeal) || 0)));
+        state.appeal = String(clamped);
+        $('inputAppeal').value = String(clamped);
+        $('cardAppeal').textContent = String(clamped);
+      }
 
-      $('cardName').textContent = state.name.trim() || '推しメン名';
-      $('cardRomaji').textContent = state.romaji.trim() || 'ROMAJI';
+      $('cardName').textContent = state.name.trim();
+      $('cardRomaji').textContent = state.romaji.trim();
 
       const rows = [
         ['BIRTH', state.birth],
@@ -1150,8 +1141,9 @@
         $('cardDesc').textContent = state.desc.trim();
       }
 
-      $('cardSns').textContent = state.sns.trim();
-      $('cardCredit').textContent = state.credit.trim();
+      $('cardOshiSns').textContent = state.oshiSns.trim();
+      const creatorParts = [state.creatorName.trim(), state.creatorSns.trim()].filter(Boolean);
+      $('cardCreator').textContent = creatorParts.length ? `by ${creatorParts.join(' ')}` : '';
 
       applyCrop($('imgSub'), $('phSub'), state.subSrc, state.subScale, state.subX, state.subY);
       applyCrop($('imgMain'), $('phMain'), state.mainSrc, state.mainScale, state.mainX, state.mainY);
@@ -1160,36 +1152,22 @@
       updateCardScale();
     }
 
-    function escapeHtml(str) {
-      return str
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;');
-    }
-
-    function updateCardScale() {
-      const stage = $('cardStage');
-      const wrap = $('cardScaleWrap');
-      if (!stage || !wrap) return;
-      const avail = stage.clientWidth || 590;
-      const scale = Math.min(1, avail / 590);
-      wrap.style.transform = `scale(${scale})`;
-      wrap.style.marginBottom = `${-(860 * (1 - scale))}px`;
-    }
-
-    function bindFile(inputId, key) {
-      $(inputId).addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          state[key] = String(reader.result || '');
-          render();
-        };
-        reader.readAsDataURL(file);
+    function setMode(mode) {
+      const isPreview = mode === 'preview';
+      document.body.classList.toggle('mode-preview', isPreview);
+      document.body.classList.toggle('mode-edit', !isPreview);
+      $('tabEdit').classList.toggle('is-active', !isPreview);
+      $('tabPreview').classList.toggle('is-active', isPreview);
+      $('tabEdit').setAttribute('aria-selected', String(!isPreview));
+      $('tabPreview').setAttribute('aria-selected', String(isPreview));
+      requestAnimationFrame(() => {
+        updateCardScale();
+        fitGroupName();
       });
     }
+
+    $('tabEdit').addEventListener('click', () => setMode('edit'));
+    $('tabPreview').addEventListener('click', () => setMode('preview'));
 
     function initPalette() {
       const row = $('paletteRow');
@@ -1212,94 +1190,90 @@
       });
     }
 
-    function setMode(mode) {
-      const isPreview = mode === 'preview';
-      document.body.classList.toggle('mode-preview', isPreview);
-      document.body.classList.toggle('mode-edit', !isPreview);
-      $('tabEdit').classList.toggle('is-active', !isPreview);
-      $('tabPreview').classList.toggle('is-active', isPreview);
-      $('tabEdit').setAttribute('aria-selected', String(!isPreview));
-      $('tabPreview').setAttribute('aria-selected', String(isPreview));
-      requestAnimationFrame(() => {
-        updateCardScale();
-        fitGroupName();
-      });
-    }
-
-    $('tabEdit').addEventListener('click', () => setMode('edit'));
-    $('tabPreview').addEventListener('click', () => setMode('preview'));
-
-    const textBindings = [
+    const bindings = [
       ['inputName', 'name'],
       ['inputRomaji', 'romaji'],
       ['inputGroup', 'group'],
+      ['inputAppeal', 'appeal'],
       ['inputCatch', 'catchphrase'],
       ['inputDesc', 'desc'],
       ['inputBirth', 'birth'],
       ['inputBlood', 'blood'],
       ['inputOrigin', 'origin'],
       ['inputHeight', 'height'],
+      ['inputOshiSns', 'oshiSns'],
+      ['inputCreatorName', 'creatorName'],
+      ['inputCreatorSns', 'creatorSns'],
       ['selectFont', 'font'],
       ['selectPattern', 'pattern'],
       ['colorTheme', 'themeColor'],
-      ['colorBg', 'bgColor'],
-      ['inputSns', 'sns'],
-      ['inputCredit', 'credit']
+      ['colorBg', 'bgColor']
     ];
 
-    textBindings.forEach(([id, key]) => {
-      $(id).addEventListener('input', (e) => {
+    bindings.forEach(([id, key]) => {
+      const el = $(id);
+      const handler = (e) => {
         state[key] = e.target.value;
         render();
-      });
-      $(id).addEventListener('change', (e) => {
-        state[key] = e.target.value;
-        render();
-      });
+      };
+      el.addEventListener('input', handler);
+      el.addEventListener('change', handler);
     });
 
-    $('inputAppeal').addEventListener('input', (e) => {
-      state.appeal = Number(e.target.value);
-      render();
-    });
-
-    const rangeBindings = [
+    [
       ['subScale', 'subScale'],
       ['subX', 'subX'],
       ['subY', 'subY'],
       ['mainScale', 'mainScale'],
       ['mainX', 'mainX'],
       ['mainY', 'mainY']
-    ];
-
-    rangeBindings.forEach(([id, key]) => {
+    ].forEach(([id, key]) => {
       $(id).addEventListener('input', (e) => {
         state[key] = Number(e.target.value);
         render();
       });
     });
 
+    function bindFile(inputId, key) {
+      $(inputId).addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state[key] = String(reader.result || '');
+          render();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     bindFile('fileSub', 'subSrc');
     bindFile('fileMain', 'mainSrc');
 
     $('btnReset').addEventListener('click', () => {
-      state.subScale = 1; state.subX = 0; state.subY = 0;
-      state.mainScale = 1; state.mainX = 0; state.mainY = 0;
-      state.appeal = 880;
-      state.font = "'Zen Maru Gothic', sans-serif";
-      state.pattern = 'pat-check';
-      state.themeColor = '#ff69b4';
-      state.bgColor = '#fff5fa';
+      Object.assign(state, {
+        name: '', romaji: '', group: '', appeal: '', catchphrase: '', desc: '',
+        birth: '', blood: '', origin: '', height: '', oshiSns: '', creatorName: '', creatorSns: '',
+        font: "'Zen Maru Gothic', sans-serif", pattern: 'pat-check',
+        themeColor: '#ff69b4', bgColor: '#fff5fa',
+        subSrc: '', subScale: 1, subX: 0, subY: 0,
+        mainSrc: '', mainScale: 1, mainX: 0, mainY: 0
+      });
+      bindings.forEach(([id, key]) => {
+        $(id).value = state[key];
+      });
       $('subScale').value = 1; $('subX').value = 0; $('subY').value = 0;
       $('mainScale').value = 1; $('mainX').value = 0; $('mainY').value = 0;
-      $('selectFont').value = state.font;
-      $('selectPattern').value = state.pattern;
-      $('colorTheme').value = state.themeColor;
-      $('colorBg').value = state.bgColor;
+      $('fileSub').value = ''; $('fileMain').value = '';
+      document.querySelectorAll('.swatch').forEach((s, i) => s.classList.toggle('is-active', i === 0));
       render();
     });
 
     $('btnDownload').addEventListener('click', async () => {
+      if (!window.htmlToImage) {
+        alert('画像保存ライブラリを読み込めませんでした。通信環境をご確認ください。');
+        return;
+      }
       const btn = $('btnDownload');
       const wrap = $('cardScaleWrap');
       const prevTransform = wrap.style.transform;
@@ -1309,8 +1283,10 @@
       try {
         wrap.style.transform = 'scale(1)';
         wrap.style.marginBottom = '0px';
-        await document.fonts.ready;
-        const dataUrl = await htmlToImage.toPng($('card'), {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const dataUrl = await window.htmlToImage.toPng($('card'), {
           width: 590,
           height: 860,
           pixelRatio: 2,
