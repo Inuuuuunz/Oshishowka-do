@@ -242,7 +242,7 @@
       border: 1px solid #e5cbd9;
       border-radius: 10px;
       padding: 9px 10px;
-      font-size: 15px; /* prevents iOS zoom on focus */
+      font-size: 15px;
       color: var(--ui-text);
       background: #fffdfd;
       outline: none;
@@ -504,13 +504,15 @@
 
     .catch-text {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       line-height: 1.38;
       font-weight: 900;
       color: var(--font-color);
+      white-space: pre-wrap;
       word-break: break-word;
     }
 
+    /* Group name ONLY: single-line auto-fit */
     .group-badge {
       position: absolute;
       top: 20px;
@@ -819,11 +821,11 @@
           </div>
         </div>
         <div class="field">
-          <label for="inputCatch">キャッチコピー</label>
-          <textarea id="inputCatch" maxlength="80" placeholder="例：笑顔と歌声でみんなを元気にする推しメン！"></textarea>
+          <label for="inputCatch">キャッチコピー（改行反映）</label>
+          <textarea id="inputCatch" maxlength="80" placeholder="例：笑顔と歌声で&#10;みんなを元気にする推しメン！"></textarea>
         </div>
         <div class="field">
-          <label for="inputDesc">メンバーの説明欄</label>
+          <label for="inputDesc">メンバーの説明欄（改行反映）</label>
           <textarea id="inputDesc" maxlength="160" placeholder="例：ライブのMCやダンスのキレが最高。"></textarea>
         </div>
       </div>
@@ -1093,6 +1095,7 @@
         .replaceAll('"', '&quot;');
     }
 
+    /* Group name ONLY: auto-shrink to stay on 1 line */
     function fitGroupName() {
       const badge = document.querySelector('.group-badge');
       const el = $('cardGroup');
@@ -1149,7 +1152,7 @@
 
       $('patternLayer').className = `pattern-layer ${state.pattern}`;
 
-      $('cardCatch').textContent = state.catchphrase.trim();
+      $('cardCatch').textContent = state.catchphrase;
       $('cardGroup').textContent = state.group.trim();
 
       if (state.appeal === '') {
@@ -1191,7 +1194,7 @@
         descBox.style.display = 'none';
       } else {
         descBox.style.display = 'block';
-        $('cardDesc').textContent = state.desc.trim();
+        $('cardDesc').textContent = state.desc;
       }
 
       $('cardOshiSns').textContent = state.oshiSns.trim();
