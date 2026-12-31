@@ -792,7 +792,7 @@
 
     <div class="actions">
       <button id="btnReset" class="btn-ghost" type="button">リセット</button>
-      <button id="btnDownload" class="btn-primary" type="button">PNG保存</button>
+      <button id="btnFinish" class="btn-primary" type="button">完成</button>
     </div>
   </header>
 
@@ -1021,7 +1021,7 @@
           </article>
         </div>
       </div>
-      <div class="preview-hint">「編集」を押すと入力画面に戻ります</div>
+      <div class="preview-hint">「完成」を押すと画像を保存できます。「編集」で入力画面に戻ります</div>
     </section>
   </main>
 
@@ -1350,22 +1350,21 @@
       render();
     });
 
-    $('btnDownload').addEventListener('click', async () => {
-      if (!window.htmlToImage) {
-        alert('画像保存ライブラリを読み込めませんでした。通信環境をご確認ください。');
-        return;
-      }
-      const btn = $('btnDownload');
+    $('btnFinish').addEventListener('click', async () => {
+      const btn = $('btnFinish');
       const wrap = $('cardScaleWrap');
       const wasPreview = document.body.classList.contains('mode-preview');
       const prevTransform = wrap.style.transform;
       const prevMargin = wrap.style.marginBottom;
       btn.disabled = true;
-      btn.textContent = '保存中...';
+      btn.textContent = '作成中...';
       try {
         if (!wasPreview) {
-          document.body.classList.add('mode-preview');
-          document.body.classList.remove('mode-edit');
+          setMode('preview');
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+        if (!window.htmlToImage) {
+          return;
         }
         wrap.style.transform = 'scale(1)';
         wrap.style.marginBottom = '0px';
@@ -1384,16 +1383,13 @@
         a.href = dataUrl;
         a.click();
       } catch (err) {
-        alert('PNG保存に失敗しました。画像サイズやブラウザ設定をご確認ください。');
+        alert('画像保存に失敗しました。プレビュー表示のままスクリーンショットでも保存できます。');
       } finally {
         wrap.style.transform = prevTransform;
         wrap.style.marginBottom = prevMargin;
-        if (!wasPreview) {
-          document.body.classList.remove('mode-preview');
-          document.body.classList.add('mode-edit');
-        }
+        updateCardScale();
         btn.disabled = false;
-        btn.textContent = 'PNG保存';
+        btn.textContent = '完成';
       }
     });
 
