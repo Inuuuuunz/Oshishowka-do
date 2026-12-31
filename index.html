@@ -545,7 +545,7 @@
       top: 132px;
       left: 18px;
       width: 186px;
-      height: 202px;
+      height: 186px;
       z-index: 8;
       border-radius: 18px;
       border: 4px solid #fff;
@@ -591,13 +591,13 @@
 
     .data-box {
       position: absolute;
-      top: 346px;
+      top: 330px;
       left: 18px;
-      width: 196px;
+      width: 204px;
       z-index: 18;
       padding: 8px 11px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 2px solid var(--theme-color);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
@@ -614,9 +614,9 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .data-row {
@@ -627,7 +627,7 @@
 
     .data-label {
       color: var(--theme-deep);
-      opacity: 0.78;
+      opacity: 0.8;
       flex-shrink: 0;
     }
 
@@ -642,7 +642,7 @@
       left: 18px;
       bottom: 132px;
       width: 344px;
-      min-height: 98px;
+      min-height: 92px;
       z-index: 24;
       padding: 10px 14px;
       border-radius: 16px;
@@ -851,7 +851,7 @@
         </div>
         <div class="field-grid">
           <div class="field">
-            <label for="selectBloodType">血液型</label>
+            <label for="selectBloodType">血液型（Rh無し）</label>
             <select id="selectBloodType" aria-label="血液型">
               <option value="">未選択</option>
               <option value="A">A型</option>
@@ -859,6 +859,16 @@
               <option value="O">O型</option>
               <option value="AB">AB型</option>
             </select>
+          </div>
+          <div class="field">
+            <label for="inputNickname">ニックネーム</label>
+            <input id="inputNickname" type="text" maxlength="20" placeholder="例：はなちゃん" />
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inputMemberColor">メンバーカラー</label>
+            <input id="inputMemberColor" type="text" maxlength="20" placeholder="例：ベビーピンク" />
           </div>
           <div class="field">
             <label for="inputOrigin">出身地</label>
@@ -1040,6 +1050,8 @@
       birthDay: '',
       age: '',
       bloodType: '',
+      nickname: '',
+      memberColor: '',
       origin: '',
       height: '',
       oshiSns: '',
@@ -1095,7 +1107,7 @@
         .replaceAll('"', '&quot;');
     }
 
-    /* Group name ONLY: auto-shrink to stay on 1 line */
+    /* Group name ONLY: single-line auto-fit */
     function fitGroupName() {
       const badge = document.querySelector('.group-badge');
       const el = $('cardGroup');
@@ -1175,6 +1187,8 @@
         ['BIRTH', birthText],
         ['AGE', ageText],
         ['BLOOD', bloodText],
+        ['NICK', state.nickname],
+        ['COLOR', state.memberColor],
         ['FROM', state.origin],
         ['HEIGHT', state.height]
       ].filter(([, v]) => v && String(v).trim() !== '');
@@ -1258,6 +1272,8 @@
       ['selectBirthDay', 'birthDay'],
       ['inputAge', 'age'],
       ['selectBloodType', 'bloodType'],
+      ['inputNickname', 'nickname'],
+      ['inputMemberColor', 'memberColor'],
       ['inputOrigin', 'origin'],
       ['inputHeight', 'height'],
       ['inputOshiSns', 'oshiSns'],
@@ -1317,7 +1333,8 @@
       Object.assign(state, {
         name: '', romaji: '', group: '', appeal: '', catchphrase: '', desc: '',
         birthMonth: '', birthDay: '', age: '', bloodType: '',
-        origin: '', height: '', oshiSns: '', creatorName: '', creatorSns: '',
+        nickname: '', memberColor: '', origin: '', height: '',
+        oshiSns: '', creatorName: '', creatorSns: '',
         font: "'Zen Maru Gothic', sans-serif", pattern: 'pat-check',
         themeColor: '#ff69b4', bgColor: '#fff5fa', fontColor: '#2a1d26',
         subSrc: '', subScale: 1, subX: 0, subY: 0,
