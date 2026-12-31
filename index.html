@@ -20,6 +20,7 @@
       --bg-color: #fff5fa;
       --frame-bg: #ffffff;
       --ink: #2a1d26;
+      --font-color: #2a1d26;
       --ui-bg: #fdf7fa;
       --ui-panel: #ffffff;
       --ui-border: #edd7e3;
@@ -174,10 +175,23 @@
       color: #b8226c;
     }
 
+    .panel-note {
+      margin: 6px 0 0;
+      font-size: 11.5px;
+      color: var(--ui-muted);
+      line-height: 1.5;
+    }
+
     .field-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .select-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
     }
 
     .field {
@@ -253,25 +267,26 @@
 
     .color-pickers {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     .color-pickers label {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      gap: 4px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ui-muted);
       background: #fdf6fa;
       border: 1px solid var(--ui-border);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 6px 8px;
     }
 
     .color-pickers input[type="color"] {
-      width: 30px;
+      width: 28px;
       height: 24px;
       border: none;
       background: transparent;
@@ -335,7 +350,6 @@
       width: 100%;
     }
 
-    /* Preview-only mode: hide editor cleanly, center large preview */
     body.mode-preview .editor-col {
       display: none;
     }
@@ -385,7 +399,7 @@
       box-shadow: 0 20px 48px rgba(72, 22, 52, 0.2);
       border: 4px solid var(--theme-color);
       font-family: var(--card-font);
-      color: var(--ink);
+      color: var(--font-color);
       overflow: hidden;
       user-select: none;
     }
@@ -499,7 +513,7 @@
       font-size: 20px;
       line-height: 1.38;
       font-weight: 900;
-      color: var(--theme-deep);
+      color: var(--font-color);
       word-break: break-word;
     }
 
@@ -526,7 +540,7 @@
       white-space: nowrap;
       font-size: 20px;
       font-weight: 900;
-      color: var(--ink);
+      color: var(--font-color);
       line-height: 1;
     }
 
@@ -535,7 +549,7 @@
       top: 132px;
       left: 18px;
       width: 186px;
-      height: 214px;
+      height: 202px;
       z-index: 8;
       border-radius: 18px;
       border: 4px solid #fff;
@@ -581,13 +595,13 @@
 
     .data-box {
       position: absolute;
-      top: 358px;
+      top: 346px;
       left: 18px;
       width: 196px;
       z-index: 18;
-      padding: 9px 11px;
+      padding: 8px 11px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 2px solid var(--theme-color);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
@@ -604,7 +618,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -616,12 +630,13 @@
     }
 
     .data-label {
-      color: #7c5c6d;
+      color: var(--theme-deep);
+      opacity: 0.78;
       flex-shrink: 0;
     }
 
     .data-val {
-      color: var(--ink);
+      color: var(--font-color);
       text-align: right;
       word-break: break-word;
     }
@@ -635,7 +650,7 @@
       z-index: 24;
       padding: 10px 14px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 2.5px solid var(--theme-color);
       box-shadow: 0 10px 24px rgba(32, 14, 24, 0.18);
     }
@@ -657,7 +672,7 @@
       font-size: 13px;
       line-height: 1.48;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--font-color);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -722,7 +737,7 @@
       font-size: 36px;
       font-weight: 900;
       line-height: 1.08;
-      color: var(--ink);
+      color: var(--font-color);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -754,8 +769,8 @@
       gap: 10px;
       font-size: 10.5px;
       font-weight: 800;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.84);
+      color: var(--font-color);
+      background: rgba(255, 255, 255, 0.86);
       padding: 2px 10px;
       border-radius: 999px;
     }
@@ -833,21 +848,47 @@
           <h2 class="panel-title">2. パーソナルデータ（サブ画像の下）</h2>
           <div class="field-grid">
             <div class="field">
-              <label for="inputBirth">誕生日</label>
-              <input id="inputBirth" type="text" maxlength="24" placeholder="例：4月1日" />
+              <label>誕生日（月 / 日）</label>
+              <div class="select-pair">
+                <select id="selectBirthMonth" aria-label="誕生月">
+                  <option value="">月</option>
+                </select>
+                <select id="selectBirthDay" aria-label="誕生日">
+                  <option value="">日</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <label for="inputBlood">血液型</label>
-              <input id="inputBlood" type="text" maxlength="12" placeholder="例：A型" />
+              <label for="inputAge">年齢</label>
+              <input id="inputAge" type="number" min="0" max="150" placeholder="例：20" />
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>血液型（型 / RH）</label>
+              <div class="select-pair">
+                <select id="selectBloodType" aria-label="血液型">
+                  <option value="">未選択</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="O">O</option>
+                  <option value="AB">AB</option>
+                </select>
+                <select id="selectBloodRh" aria-label="血液型RH">
+                  <option value="">RHなし</option>
+                  <option value="RH+">RH+</option>
+                  <option value="RH-">RH-</option>
+                </select>
+              </div>
             </div>
             <div class="field">
               <label for="inputOrigin">出身地</label>
               <input id="inputOrigin" type="text" maxlength="20" placeholder="例：東京都" />
             </div>
-            <div class="field">
-              <label for="inputHeight">身長・メモ</label>
-              <input id="inputHeight" type="text" maxlength="20" placeholder="例：160cm" />
-            </div>
+          </div>
+          <div class="field">
+            <label for="inputHeight">身長・メモ</label>
+            <input id="inputHeight" type="text" maxlength="20" placeholder="例：160cm" />
           </div>
         </div>
 
@@ -912,7 +953,11 @@
           <div class="color-pickers">
             <label>テーマ色 <input id="colorTheme" type="color" value="#ff69b4" /></label>
             <label>背景色 <input id="colorBg" type="color" value="#fff5fa" /></label>
+            <label>文字色 <input id="colorFont" type="color" value="#2a1d26" /></label>
           </div>
+          <p class="panel-note">
+            ※「テーマ色」を押すとカラーピッカーが開き、プリセット以外の色も細かく指定できます。「文字色」でカード内のフォント色も自由に変更できます。
+          </p>
         </div>
 
         <div class="panel">
@@ -1013,8 +1058,11 @@
       appeal: '',
       catchphrase: '',
       desc: '',
-      birth: '',
-      blood: '',
+      birthMonth: '',
+      birthDay: '',
+      age: '',
+      bloodType: '',
+      bloodRh: '',
       origin: '',
       height: '',
       oshiSns: '',
@@ -1024,6 +1072,7 @@
       pattern: 'pat-check',
       themeColor: '#ff69b4',
       bgColor: '#fff5fa',
+      fontColor: '#2a1d26',
       subSrc: '',
       subScale: 1,
       subX: 0,
@@ -1033,6 +1082,23 @@
       mainX: 0,
       mainY: 0
     };
+
+    function initBirthSelects() {
+      const mSel = $('selectBirthMonth');
+      const dSel = $('selectBirthDay');
+      for (let m = 1; m <= 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = String(m);
+        opt.textContent = `${m}月`;
+        mSel.appendChild(opt);
+      }
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d);
+        opt.textContent = `${d}日`;
+        dSel.appendChild(opt);
+      }
+    }
 
     function hexToRgb(hex) {
       const clean = (hex || '').replace('#', '');
@@ -1089,6 +1155,18 @@
       wrap.style.marginBottom = `${860 * (scale - 1)}px`;
     }
 
+    function formatBirth() {
+      if (state.birthMonth && state.birthDay) return `${state.birthMonth}/${state.birthDay}`;
+      if (state.birthMonth) return `${state.birthMonth}月`;
+      if (state.birthDay) return `${state.birthDay}日`;
+      return '';
+    }
+
+    function formatBlood() {
+      if (!state.bloodType) return '';
+      return state.bloodRh ? `${state.bloodType} (${state.bloodRh})` : `${state.bloodType}型`;
+    }
+
     function render() {
       const { r, g, b } = hexToRgb(state.themeColor);
       const deep = `rgb(${Math.max(0, Math.round(r * 0.72))}, ${Math.max(0, Math.round(g * 0.55))}, ${Math.max(0, Math.round(b * 0.72))})`;
@@ -1098,6 +1176,7 @@
       root.setProperty('--theme-deep', deep);
       root.setProperty('--theme-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
       root.setProperty('--bg-color', state.bgColor);
+      root.setProperty('--font-color', state.fontColor);
 
       $('patternLayer').className = `pattern-layer ${state.pattern}`;
 
@@ -1116,12 +1195,17 @@
       $('cardName').textContent = state.name.trim();
       $('cardRomaji').textContent = state.romaji.trim();
 
+      const birthText = formatBirth();
+      const ageText = state.age !== '' ? `${Math.max(0, Math.min(150, Math.floor(Number(state.age) || 0)))}歳` : '';
+      const bloodText = formatBlood();
+
       const rows = [
-        ['BIRTH', state.birth],
-        ['BLOOD', state.blood],
+        ['BIRTH', birthText],
+        ['AGE', ageText],
+        ['BLOOD', bloodText],
         ['FROM', state.origin],
         ['DATA', state.height]
-      ].filter(([, v]) => v && v.trim() !== '');
+      ].filter(([, v]) => v && String(v).trim() !== '');
 
       const dataBox = $('dataBox');
       if (rows.length === 0) {
@@ -1129,7 +1213,7 @@
       } else {
         dataBox.style.display = 'block';
         $('dataList').innerHTML = rows
-          .map(([k, v]) => `<div class="data-row"><span class="data-label">${k}</span><span class="data-val">${escapeHtml(v.trim())}</span></div>`)
+          .map(([k, v]) => `<div class="data-row"><span class="data-label">${k}</span><span class="data-val">${escapeHtml(String(v).trim())}</span></div>`)
           .join('');
       }
 
@@ -1197,8 +1281,11 @@
       ['inputAppeal', 'appeal'],
       ['inputCatch', 'catchphrase'],
       ['inputDesc', 'desc'],
-      ['inputBirth', 'birth'],
-      ['inputBlood', 'blood'],
+      ['selectBirthMonth', 'birthMonth'],
+      ['selectBirthDay', 'birthDay'],
+      ['inputAge', 'age'],
+      ['selectBloodType', 'bloodType'],
+      ['selectBloodRh', 'bloodRh'],
       ['inputOrigin', 'origin'],
       ['inputHeight', 'height'],
       ['inputOshiSns', 'oshiSns'],
@@ -1207,13 +1294,17 @@
       ['selectFont', 'font'],
       ['selectPattern', 'pattern'],
       ['colorTheme', 'themeColor'],
-      ['colorBg', 'bgColor']
+      ['colorBg', 'bgColor'],
+      ['colorFont', 'fontColor']
     ];
 
     bindings.forEach(([id, key]) => {
       const el = $(id);
       const handler = (e) => {
         state[key] = e.target.value;
+        if (key === 'themeColor') {
+          document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('is-active'));
+        }
         render();
       };
       el.addEventListener('input', handler);
@@ -1253,9 +1344,10 @@
     $('btnReset').addEventListener('click', () => {
       Object.assign(state, {
         name: '', romaji: '', group: '', appeal: '', catchphrase: '', desc: '',
-        birth: '', blood: '', origin: '', height: '', oshiSns: '', creatorName: '', creatorSns: '',
+        birthMonth: '', birthDay: '', age: '', bloodType: '', bloodRh: '',
+        origin: '', height: '', oshiSns: '', creatorName: '', creatorSns: '',
         font: "'Zen Maru Gothic', sans-serif", pattern: 'pat-check',
-        themeColor: '#ff69b4', bgColor: '#fff5fa',
+        themeColor: '#ff69b4', bgColor: '#fff5fa', fontColor: '#2a1d26',
         subSrc: '', subScale: 1, subX: 0, subY: 0,
         mainSrc: '', mainScale: 1, mainX: 0, mainY: 0
       });
@@ -1312,6 +1404,7 @@
       fitGroupName();
     });
 
+    initBirthSelects();
     initPalette();
     render();
   </script>
