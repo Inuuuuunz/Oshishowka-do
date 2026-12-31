@@ -10,7 +10,6 @@
     href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Kaisei+Decol:wght@500;700&family=Mochiy+Pop+One&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
-  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
   <style>
     :root {
       --card-font: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
@@ -137,12 +136,7 @@
       color: var(--ui-text);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* Workspace: mobile-friendly single column */
+    /* Workspace */
     .workspace {
       width: 100%;
       max-width: 560px;
@@ -182,6 +176,95 @@
 
     body.mode-preview .preview-col {
       display: flex;
+    }
+
+    /* Screenshot-ready finish mode */
+    body.mode-finish {
+      background: #171216;
+    }
+
+    body.mode-finish .topbar,
+    body.mode-finish .editor-col,
+    body.mode-finish .preview-hint,
+    body.mode-finish .finish-bar {
+      display: none;
+    }
+
+    body.mode-finish .workspace {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 16px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.mode-finish .preview-col {
+      display: flex;
+      gap: 14px;
+    }
+
+    body.mode-finish .card {
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .finish-bar {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    body.mode-preview .finish-bar {
+      display: flex;
+    }
+
+    .notice-box {
+      width: 100%;
+      max-width: 520px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff8fc;
+      border: 1.5px solid #f0cde0;
+      color: #462a39;
+      font-size: 12.5px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .notice-box p {
+      margin: 0;
+    }
+
+    .notice-box p + p {
+      margin-top: 2px;
+    }
+
+    body.mode-finish .notice-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #f8e8f1;
+    }
+
+    .finish-exit-btn {
+      margin-top: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+    }
+
+    body.mode-finish .finish-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .panel {
@@ -1021,7 +1104,19 @@
           </article>
         </div>
       </div>
-      <div class="preview-hint">「完成」を押すと画像を保存できます。「編集」で入力画面に戻ります</div>
+
+      <div class="notice-box" role="note">
+        <p>画像の保存は出来ません。</p>
+        <p>SNSなどの利用は個人の判断で</p>
+        <p>共有する際はスクリーンショットを使用してください</p>
+      </div>
+
+      <div class="finish-bar">
+        <button id="btnEnterFinish" class="btn-primary" type="button">スクショ用に整える</button>
+      </div>
+
+      <button id="btnExitFinish" class="finish-exit-btn" type="button">編集に戻る</button>
+      <div class="preview-hint">「編集」を押すと入力画面に戻ります</div>
     </section>
   </main>
 
@@ -1138,8 +1233,13 @@
       const stage = $('cardStage');
       const wrap = $('cardScaleWrap');
       if (!stage || !wrap) return;
+      const isFinish = document.body.classList.contains('mode-finish');
       const avail = stage.clientWidth || window.innerWidth - 24;
-      const scale = Math.min(1.15, Math.max(0.35, avail / 590));
+      let scale = Math.min(1.15, Math.max(0.35, avail / 590));
+      if (isFinish) {
+        const vhScale = (window.innerHeight - 150) / 860;
+        scale = Math.min(scale, Math.max(0.35, vhScale));
+      }
       wrap.style.transform = `scale(${scale})`;
       wrap.style.marginBottom = `${860 * (scale - 1)}px`;
     }
@@ -1223,12 +1323,15 @@
     }
 
     function setMode(mode) {
+      const isEdit = mode === 'edit';
       const isPreview = mode === 'preview';
+      const isFinish = mode === 'finish';
+      document.body.classList.toggle('mode-edit', isEdit);
       document.body.classList.toggle('mode-preview', isPreview);
-      document.body.classList.toggle('mode-edit', !isPreview);
-      $('tabEdit').classList.toggle('is-active', !isPreview);
+      document.body.classList.toggle('mode-finish', isFinish);
+      $('tabEdit').classList.toggle('is-active', isEdit);
       $('tabPreview').classList.toggle('is-active', isPreview);
-      $('tabEdit').setAttribute('aria-selected', String(!isPreview));
+      $('tabEdit').setAttribute('aria-selected', String(isEdit));
       $('tabPreview').setAttribute('aria-selected', String(isPreview));
       window.scrollTo({ top: 0, behavior: 'instant' });
       requestAnimationFrame(() => {
@@ -1239,6 +1342,9 @@
 
     $('tabEdit').addEventListener('click', () => setMode('edit'));
     $('tabPreview').addEventListener('click', () => setMode('preview'));
+    $('btnFinish').addEventListener('click', () => setMode('finish'));
+    $('btnEnterFinish').addEventListener('click', () => setMode('finish'));
+    $('btnExitFinish').addEventListener('click', () => setMode('edit'));
 
     function initPalette() {
       const row = $('paletteRow');
@@ -1348,49 +1454,6 @@
       $('fileSub').value = ''; $('fileMain').value = '';
       document.querySelectorAll('.swatch').forEach((s, i) => s.classList.toggle('is-active', i === 0));
       render();
-    });
-
-    $('btnFinish').addEventListener('click', async () => {
-      const btn = $('btnFinish');
-      const wrap = $('cardScaleWrap');
-      const wasPreview = document.body.classList.contains('mode-preview');
-      const prevTransform = wrap.style.transform;
-      const prevMargin = wrap.style.marginBottom;
-      btn.disabled = true;
-      btn.textContent = '作成中...';
-      try {
-        if (!wasPreview) {
-          setMode('preview');
-          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        }
-        if (!window.htmlToImage) {
-          return;
-        }
-        wrap.style.transform = 'scale(1)';
-        wrap.style.marginBottom = '0px';
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        const dataUrl = await window.htmlToImage.toPng($('card'), {
-          width: 590,
-          height: 860,
-          pixelRatio: 2,
-          cacheBust: true
-        });
-        const a = document.createElement('a');
-        const safeName = (state.name || 'oshi-card').replace(/[\\/:*?"<>|]/g, '_');
-        a.download = `${safeName}_card.png`;
-        a.href = dataUrl;
-        a.click();
-      } catch (err) {
-        alert('画像保存に失敗しました。プレビュー表示のままスクリーンショットでも保存できます。');
-      } finally {
-        wrap.style.transform = prevTransform;
-        wrap.style.marginBottom = prevMargin;
-        updateCardScale();
-        btn.disabled = false;
-        btn.textContent = '完成';
-      }
     });
 
     window.addEventListener('resize', () => {
